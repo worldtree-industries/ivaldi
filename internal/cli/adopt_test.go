@@ -273,9 +273,11 @@ func TestAdoptionAsksEveryQuestionBeforeWritingAnything(t *testing.T) {
 
 func TestAdoptionAppendsOnlyTheMissingGitignoreLines(t *testing.T) {
 	for name, tc := range map[string]struct{ existing, want, said string }{
-		"both missing":    {"/vendor/\n", "/vendor/\n/bin/\n/logs/\n", "Appending /bin/, /logs/ to .gitignore"},
-		"one missing":     {"/logs/\n/tmp/", "/logs/\n/tmp/\n/bin/\n", "Appending /bin/ to .gitignore"},
-		"neither missing": {"/bin/\n# mine\n/logs/\n", "/bin/\n# mine\n/logs/\n", ""},
+		"both missing":    {"/vendor/\n", "/vendor/\n/bin/\nlogs/\n", "Appending /bin/, logs/ to .gitignore"},
+		"one missing":     {"logs/\n/tmp/", "logs/\n/tmp/\n/bin/\n", "Appending /bin/ to .gitignore"},
+		"neither missing": {"/bin/\n# mine\nlogs/\n", "/bin/\n# mine\nlogs/\n", ""},
+		// Only the root's logs/ is ignored, so a package's is not.
+		"logs anchored to the root": {"/bin/\n/logs/\n", "/bin/\n/logs/\nlogs/\n", "Appending logs/ to .gitignore"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			p := newProject(t)

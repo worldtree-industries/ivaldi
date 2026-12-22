@@ -843,10 +843,12 @@ func TestInitWritesGitignoreForDeployableLogs(t *testing.T) {
 		t.Fatalf("init failed: %v", err)
 	}
 
-	// mjolnir's logger writes logs/mjolnir.jsonl under the working directory,
-	// so make run-<name> would otherwise leave it untracked.
-	if !regexp.MustCompile(`(?m)^/logs/$`).MatchString(p.read(".gitignore")) {
-		t.Errorf("expected .gitignore to ignore logs/, got:\n%s", p.read(".gitignore"))
+	// mjolnir's logger writes logs/mjolnir.jsonl under the working directory.
+	// That is the Project's root for make run-<name>, but a package's own
+	// directory when go test runs it, so the pattern must not be anchored to
+	// the root: "/logs/" would leave internal/foo/logs/ to be committed.
+	if !regexp.MustCompile(`(?m)^logs/$`).MatchString(p.read(".gitignore")) {
+		t.Errorf("expected .gitignore to ignore logs/ at any depth, got:\n%s", p.read(".gitignore"))
 	}
 }
 
