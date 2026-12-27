@@ -1,4 +1,5 @@
 # Build output from make build.
 /bin/
-# Logs mjolnir writes under the working directory, e.g. from make run-<name>.
-/logs/
+# Logs mjolnir writes under the working directory: the Project's root for
+# make run-<name>, and a package's own directory when its tests run.
+logs/
