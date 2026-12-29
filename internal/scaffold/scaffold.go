@@ -142,7 +142,7 @@ var layerRules = []layerRule{
 //
 //	gh api repos/worldtree-industries/workflows/commits/<version> --jq .sha
 const (
-	SharedWorkflowSHA     = "1871647922e0739445221c34f8917ab1566e46b1"
+	SharedWorkflowSHA     = "06f659bd71417f56658157b1237e3cbc58ffdb5e"
 	SharedWorkflowVersion = "v1.2.0"
 )
 
